@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cable Math Practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>Cable Math Practice 📡</h1>
+            <p>Generate a scenario, calculate the values, and check your math!</p>
+        </header>
+
+        <main class="scenario-container">
+            <div class="equipment-card">
+                <div class="symbol">[T]</div>
+                <h2>Tap</h2>
+                <div class="values">
+                    <p>Rx: <span id="tap-rx-val" class="value-display">0</span> dBmV</p>
+                    <p>Tx: <span id="tap-tx-val" class="value-display">0</span> dBmV</p>
+                </div>
+                <div class="card-controls">
+                    <button id="generate-rx-btn">New Rx</button>
+                    <button id="generate-tx-btn">New Tx</button>
+                </div>
+            </div>
+
+            <div class="connector">→</div>
+
+            <div class="equipment-card">
+                <div class="symbol">---</div>
+                <h2>Drop Cable</h2>
+                <div class="values">
+                    <p>Length: <span id="cable-len-val" class="value-display">0</span> ft</p>
+                    <p>Frequency: <span id="freq-val" class="value-display">0</span> MHz</p>
+                </div>
+                <div class="card-controls">
+                    <button id="generate-length-btn">New Length</button>
+                    <button id="generate-freq-btn">New Freq</button>
+                </div>
+                <div class="inputs">
+                    <label for="user-cable-type">Your Cable Choice:</label>
+                    <select id="user-cable-type">
+                        <option value="" selected>--Select Type--</option>
+                        <option value="RG-6">RG-6</option>
+                        <option value="RG-11">RG-11</option>
+                    </select>
+                    <label for="user-rx-loss">Your Calculated Rx Loss:</label>
+                    <input type="number" id="user-rx-loss" placeholder="dB">
+                </div>
+            </div>
+
+            <div class="connector">→</div>
+
+            <div class="equipment-card">
+                <div class="symbol">[G]</div>
+                <h2>Ground Block</h2>
+                <div class="inputs">
+                    <label>Your GB Rx:</label>
+                    <input type="number" id="user-gb-rx" placeholder="dBmV">
+                    <label>Your GB Tx:</label>
+                    <input type="number" id="user-gb-tx" placeholder="dBmV">
+                </div>
+            </div>
+
+            <div class="connector">→</div>
+
+            <div class="equipment-card">
+                <div class="symbol">[S]</div>
+                <h2>Splitter</h2>
+                <div class="values">
+                    <p>Type: <span id="splitter-type-val" class="value-display">None</span></p>
+                    <div id="splitter-loss-details"></div>
+                </div>
+                <div class="card-controls">
+                     <select id="splitter-tier-select">
+                        <option value="Traditional">Traditional</option>
+                        <option value="New">New</option>
+                    </select>
+                     <select id="splitter-type-select">
+                        <option value="random">Random Type</option>
+                        <option value="2-Way">2-Way</option>
+                        <option value="3-Way (U)">3-Way (Unbalanced)</option>
+                        <option value="3-Way (B)">3-Way (Balanced)</option>
+                        <option value="4-Way">4-Way</option>
+                        <option value="8-Way">8-Way</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="connector">→</div>
+
+            <div class="equipment-card" id="cpe-card">
+                <div class="symbol">[M]</div>
+                <h2>CPE (Modem)</h2>
+                <div class="cpe-ports-container">
+                    <div class="cpe-port" id="cpe-port-1">
+                        <label>Port 1 Rx / Tx</label>
+                        <input type="number" id="user-cpe-rx" placeholder="Rx dBmV">
+                        <input type="number" id="user-cpe-tx" placeholder="Tx dBmV">
+                    </div>
+                    <div class="cpe-port hidden" id="cpe-port-2">
+                        <label>Port 2 Rx / Tx</label>
+                        <input type="number" id="user-cpe-rx2" placeholder="Rx dBmV">
+                        <input type="number" id="user-cpe-tx2" placeholder="Tx dBmV">
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section class="controls">
+            <h2>Master Controls</h2>
+            <div class="button-group">
+                <button id="generate-all-btn">Generate Full Scenario</button>
+                <button id="check-math-btn">Check My Math ✔️</button>
+            </div>
+        </section>
+
+        <section id="results" class="results">
+            <p id="results-text">Results will be shown here.</p>
+        </section>
+
+        <section class="tx-gain-info">
+            <h4>Upstream (Tx) Cable Attenuation Rule</h4>
+            <p><strong>RG-6:</strong> Add 1.0 dB per 100 ft</p>
+            <p><strong>RG-11:</strong> Add 0.5 dB per 100 ft</p>
+        </section>
+
+        <section class="chart-container">
+            <h3>Downstream (Rx) Cable Attenuation Chart (dB loss per 100ft)</h3>
+            <div class="table-wrapper">
+                <table id="loss-chart-table">
+                    <thead>
+                        <tr>
+                            <th>Freq (MHz)</th>
+                            <th>RG-6</th>
+                            <th>RG-11</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
